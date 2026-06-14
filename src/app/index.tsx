@@ -1,17 +1,10 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Redirect, type Href } from "expo-router";
+
+import { useAuth } from "@/providers/auth";
 
 export default function Index() {
-  return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
-  );
-}
+  const { isAuthenticated } = useAuth();
+  const destination = (isAuthenticated ? "/dashboard" : "/login") as Href;
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
+  return <Redirect href={destination} />;
+}
