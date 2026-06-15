@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "myMasjid",
-    "slug": "myMasjid",
+    "slug": "mymasjid",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -35,7 +35,8 @@
             "imageWidth": 76
           }
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

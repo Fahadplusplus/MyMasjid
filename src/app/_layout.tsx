@@ -3,17 +3,24 @@ import "../../global.css";
 import { Stack } from "expo-router";
 
 import { AuthProvider, useAuth } from "@/providers/auth";
+import { NamazTimingsProvider } from "@/providers/namaz-timings";
 
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootNavigator />
+      <NamazTimingsProvider>
+        <RootNavigator />
+      </NamazTimingsProvider>
     </AuthProvider>
   );
 }
 
 function RootNavigator() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return null;
+  }
 
   return (
     <Stack
@@ -29,7 +36,7 @@ function RootNavigator() {
       </Stack.Protected>
 
       <Stack.Protected guard={isAuthenticated}>
-        <Stack.Screen name="dashboard" />
+        <Stack.Screen name="(protected)" />
       </Stack.Protected>
     </Stack>
   );
