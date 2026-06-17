@@ -48,12 +48,12 @@ export default function LoginScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
+    <KeyboardAvoidingView className=" flex-1 items-center "  
       behavior={Platform.select({ ios: "padding", default: undefined })}
-      style={styles.screen}
+      
     >
-      <View style={styles.panel}>
-        <Text style={styles.kicker}>MyMasjid</Text>
+      <View  className="mt-10 justify-content align-items p-10" >
+        <Text className="">MyMasjid</Text>
         <Text style={styles.title}>Welcome back</Text>
         <Text style={styles.subtitle}>
           Sign in to manage prayers, announcements, and community updates.
@@ -67,7 +67,7 @@ export default function LoginScreen() {
             placeholder="Email address"
             placeholderTextColor="#71817d"
             style={styles.input}
-            value={email}
+            value={email} 
           />
           <TextInput
             onChangeText={setPassword}
@@ -108,14 +108,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#f4f0e8",
   },
   panel: {
-    width: "100%",
+    
     maxWidth: 440,
-    alignSelf: "center",
-    padding: 28,
-    borderRadius: 8,
-    backgroundColor: "#ffffff",
-    borderWidth: 1,
-    borderColor: "#dde6df",
+    
   },
   kicker: {
     fontSize: 14,
